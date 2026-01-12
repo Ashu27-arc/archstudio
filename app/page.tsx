@@ -1,65 +1,154 @@
-import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-white dark:bg-zinc-950">
+      {/* Navigation */}
+      <nav className="fixed top-0 w-full z-50 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-white">
+            ARCH<span className="text-zinc-400">STUDIO</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+          <div className="hidden md:flex items-center gap-8">
+            <Link href="#about" className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition">
+              About
+            </Link>
+            <Link href="#projects" className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition">
+              Projects
+            </Link>
+            <Link href="#services" className="text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition">
+              Services
+            </Link>
+            <Link href="/contact" className="text-sm bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-6 py-2 rounded-full hover:bg-zinc-700 dark:hover:bg-zinc-200 transition">
+              Contact
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="text-6xl md:text-7xl font-bold tracking-tight text-zinc-900 dark:text-white mb-6">
+                Designing
+                <br />
+                <span className="text-zinc-400">Spaces That</span>
+                <br />
+                Inspire
+              </h2>
+              <p className="text-lg text-zinc-600 dark:text-zinc-400 mb-8 max-w-lg">
+                We create architectural masterpieces that blend innovation, sustainability, and timeless design to transform your vision into reality.
+              </p>
+              <div className="flex gap-4">
+                <Link href="#projects" className="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-8 py-3 rounded-full hover:bg-zinc-700 dark:hover:bg-zinc-200 transition font-medium">
+                  View Projects
+                </Link>
+                <Link href="/contact" className="border border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-white px-8 py-3 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900 transition font-medium">
+                  Get Started
+                </Link>
+              </div>
+            </div>
+            <div className="relative h-[500px] bg-zinc-100 dark:bg-zinc-900 rounded-2xl overflow-hidden">
+              <div className="absolute inset-0 flex items-center justify-center text-zinc-400">
+                <svg className="w-24 h-24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+            </div>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-20 px-6 bg-zinc-50 dark:bg-zinc-900/50">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="text-center">
+              <h3 className="text-4xl font-bold text-zinc-900 dark:text-white mb-2">250+</h3>
+              <p className="text-zinc-600 dark:text-zinc-400">Projects Completed</p>
+            </div>
+            <div className="text-center">
+              <h3 className="text-4xl font-bold text-zinc-900 dark:text-white mb-2">15+</h3>
+              <p className="text-zinc-600 dark:text-zinc-400">Years Experience</p>
+            </div>
+            <div className="text-center">
+              <h3 className="text-4xl font-bold text-zinc-900 dark:text-white mb-2">50+</h3>
+              <p className="text-zinc-600 dark:text-zinc-400">Team Members</p>
+            </div>
+            <div className="text-center">
+              <h3 className="text-4xl font-bold text-zinc-900 dark:text-white mb-2">98%</h3>
+              <p className="text-zinc-600 dark:text-zinc-400">Client Satisfaction</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Projects */}
+      <section id="projects" className="py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl font-bold text-zinc-900 dark:text-white mb-12">Featured Projects</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="group cursor-pointer">
+                <div className="relative h-80 bg-zinc-100 dark:bg-zinc-900 rounded-2xl overflow-hidden mb-4">
+                  <div className="absolute inset-0 flex items-center justify-center text-zinc-400 group-hover:scale-105 transition-transform duration-300">
+                    <svg className="w-16 h-16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                  </div>
+                </div>
+                <h3 className="text-xl font-semibold text-zinc-900 dark:text-white mb-2">Modern Villa Design</h3>
+                <p className="text-zinc-600 dark:text-zinc-400">Residential • 2024</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="py-20 px-6 bg-zinc-50 dark:bg-zinc-900/50">
+        <div className="max-w-7xl mx-auto">
+          <h2 className="text-4xl font-bold text-zinc-900 dark:text-white mb-12">Our Services</h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="p-8 bg-white dark:bg-zinc-900 rounded-2xl">
+              <div className="w-12 h-12 bg-zinc-900 dark:bg-white rounded-full flex items-center justify-center mb-6">
+                <svg className="w-6 h-6 text-white dark:text-zinc-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-zinc-900 dark:text-white mb-3">Architectural Design</h3>
+              <p className="text-zinc-600 dark:text-zinc-400">Complete architectural planning and design services for residential and commercial projects.</p>
+            </div>
+            <div className="p-8 bg-white dark:bg-zinc-900 rounded-2xl">
+              <div className="w-12 h-12 bg-zinc-900 dark:bg-white rounded-full flex items-center justify-center mb-6">
+                <svg className="w-6 h-6 text-white dark:text-zinc-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-zinc-900 dark:text-white mb-3">Interior Design</h3>
+              <p className="text-zinc-600 dark:text-zinc-400">Innovative interior solutions that maximize space and enhance functionality.</p>
+            </div>
+            <div className="p-8 bg-white dark:bg-zinc-900 rounded-2xl">
+              <div className="w-12 h-12 bg-zinc-900 dark:bg-white rounded-full flex items-center justify-center mb-6">
+                <svg className="w-6 h-6 text-white dark:text-zinc-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                </svg>
+              </div>
+              <h3 className="text-xl font-semibold text-zinc-900 dark:text-white mb-3">3D Visualization</h3>
+              <p className="text-zinc-600 dark:text-zinc-400">Photorealistic 3D renders to bring your architectural vision to life.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-6 border-t border-zinc-200 dark:border-zinc-800">
+        <div className="max-w-7xl mx-auto text-center">
+          <p className="text-zinc-600 dark:text-zinc-400">© 2024 ArchStudio. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }
