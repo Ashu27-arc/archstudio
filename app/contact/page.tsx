@@ -1,19 +1,29 @@
 "use client";
-import { useState } from "react";
-import axios from "axios";
+import { useState, ChangeEvent } from "react";
+import axios, { AxiosError } from "axios";
 import Link from "next/link";
 
+interface FormData {
+  name: string;
+  email: string;
+  message: string;
+}
+
+interface ErrorResponse {
+  error?: string;
+}
+
 export default function ContactPage() {
-  const [step, setStep] = useState(1);
-  const [otp, setOtp] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({
+  const [step, setStep] = useState<number>(1);
+  const [otp, setOtp] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
+  const [form, setForm] = useState<FormData>({
     name: "",
     email: "",
     message: "",
   });
 
-  const sendOTP = async () => {
+  const sendOTP = async (): Promise<void> => {
     try {
       if (!form.email || !form.name || !form.message) {
         alert("Please fill all fields");
@@ -36,14 +46,15 @@ export default function ContactPage() {
       }
     } catch (error) {
       console.error("Send OTP Error:", error);
-      const errorMessage = error.response?.data?.error || "Failed to send OTP. Please try again.";
+      const axiosError = error as AxiosError<ErrorResponse>;
+      const errorMessage = axiosError.response?.data?.error || "Failed to send OTP. Please try again.";
       alert(errorMessage);
     } finally {
       setLoading(false);
     }
   };
 
-  const verifyOTP = async () => {
+  const verifyOTP = async (): Promise<void> => {
     try {
       setLoading(true);
       const res = await axios.post("/api/verify-otp", {
@@ -63,7 +74,8 @@ export default function ContactPage() {
       }
     } catch (error) {
       console.error("Verify OTP Error:", error);
-      const errorMessage = error.response?.data?.error || "Failed to verify OTP. Please try again.";
+      const axiosError = error as AxiosError<ErrorResponse>;
+      const errorMessage = axiosError.response?.data?.error || "Failed to verify OTP. Please try again.";
       alert(errorMessage);
     } finally {
       setLoading(false);
@@ -172,7 +184,7 @@ export default function ContactPage() {
                       placeholder="Enter your name"
                       className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition"
                       value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) => setForm({ ...form, name: e.target.value })}
                     />
                   </div>
 
@@ -183,7 +195,7 @@ export default function ContactPage() {
                       placeholder="your@email.com"
                       className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition"
                       value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) => setForm({ ...form, email: e.target.value })}
                     />
                   </div>
 
@@ -191,10 +203,10 @@ export default function ContactPage() {
                     <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-300 mb-2">Message</label>
                     <textarea
                       placeholder="Tell us about your project..."
-                      rows="4"
+                      rows={4}
                       className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition resize-none"
                       value={form.message}
-                      onChange={(e) => setForm({ ...form, message: e.target.value })}
+                      onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setForm({ ...form, message: e.target.value })}
                     />
                   </div>
 
@@ -215,10 +227,10 @@ export default function ContactPage() {
                     <input
                       type="text"
                       placeholder="Enter 6-digit OTP"
-                      maxLength="6"
+                      maxLength={6}
                       className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-white text-center text-2xl tracking-widest placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition"
                       value={otp}
-                      onChange={(e) => setOtp(e.target.value.replace(/\D/g, ""))}
+                      onChange={(e: ChangeEvent<HTMLInputElement>) => setOtp(e.target.value.replace(/\D/g, ""))}
                     />
                   </div>
 
