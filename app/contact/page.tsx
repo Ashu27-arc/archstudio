@@ -14,8 +14,6 @@ interface ErrorResponse {
 }
 
 export default function ContactPage() {
-    const [step, setStep] = useState<number>(1);
-    const [otp, setOtp] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(false);
     const [form, setForm] = useState<FormData>({
         name: "",
@@ -23,7 +21,7 @@ export default function ContactPage() {
         message: "",
     });
 
-    const sendOTP = async (): Promise<void> => {
+    const submitForm = async (): Promise<void> => {
         try {
             if (!form.email || !form.name || !form.message) {
                 alert("Please fill all fields");
@@ -38,44 +36,19 @@ export default function ContactPage() {
             }
 
             setLoading(true);
-            const response = await axios.post("/api/send-otp", { email: form.email });
+            
+            // Save to database
+            await axios.post("/api/contact", form);
+            
+            // Send email notification
+            await axios.post("/api/send-notification", form);
 
-            if (response.data.success) {
-                setStep(2);
-                alert("OTP sent successfully! Check your email.");
-            }
+            alert("Message sent successfully! We'll get back to you soon. ✅");
+            setForm({ name: "", email: "", message: "" });
         } catch (error) {
-            console.error("Send OTP Error:", error);
+            console.error("Submit Form Error:", error);
             const axiosError = error as AxiosError<ErrorResponse>;
-            const errorMessage = axiosError.response?.data?.error || "Failed to send OTP. Please try again.";
-            alert(errorMessage);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const verifyOTP = async (): Promise<void> => {
-        try {
-            setLoading(true);
-            const res = await axios.post("/api/verify-otp", {
-                email: form.email,
-                otp,
-            });
-
-            if (res.data.success) {
-                await axios.post("/api/contact", form);
-                alert("Form submitted successfully ✅");
-                setForm({ name: "", email: "", message: "" });
-                setOtp("");
-                setStep(1);
-            } else {
-                const errorMessage = res.data.error || "Invalid or expired OTP ❌";
-                alert(errorMessage);
-            }
-        } catch (error) {
-            console.error("Verify OTP Error:", error);
-            const axiosError = error as AxiosError<ErrorResponse>;
-            const errorMessage = axiosError.response?.data?.error || "Failed to verify OTP. Please try again.";
+            const errorMessage = axiosError.response?.data?.error || "Failed to send message. Please try again.";
             alert(errorMessage);
         } finally {
             setLoading(false);
@@ -168,88 +141,55 @@ export default function ContactPage() {
                         <div className="bg-zinc-50 dark:bg-zinc-900 p-8 rounded-2xl">
                             <div className="mb-6">
                                 <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-2">
-                                    {step === 1 ? "Send us a message" : "Verify your email"}
+                                    Send us a message
                                 </h2>
                                 <p className="text-zinc-600 dark:text-zinc-400 text-sm">
-                                    {step === 1 ? "Fill in your details below" : "Enter the OTP sent to your email"}
+                                    Fill in your details below
                                 </p>
                             </div>
 
-                            {step === 1 && (
-                                <div className="space-y-5">
-                                    <div>
-                                        <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-300 mb-2">Name</label>
-                                        <input
-                                            type="text"
-                                            placeholder="Enter your name"
-                                            className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition"
-                                            value={form.name}
-                                            onChange={(e: ChangeEvent<HTMLInputElement>) => setForm({ ...form, name: e.target.value })}
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-300 mb-2">Email</label>
-                                        <input
-                                            type="email"
-                                            placeholder="your@email.com"
-                                            className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition"
-                                            value={form.email}
-                                            onChange={(e: ChangeEvent<HTMLInputElement>) => setForm({ ...form, email: e.target.value })}
-                                        />
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-300 mb-2">Message</label>
-                                        <textarea
-                                            placeholder="Tell us about your project..."
-                                            rows={4}
-                                            className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition resize-none"
-                                            value={form.message}
-                                            onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setForm({ ...form, message: e.target.value })}
-                                        />
-                                    </div>
-
-                                    <button
-                                        onClick={sendOTP}
-                                        disabled={loading}
-                                        className="w-full py-3 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-semibold rounded-full hover:bg-zinc-700 dark:hover:bg-zinc-200 transition disabled:opacity-50 disabled:cursor-not-allowed"
-                                    >
-                                        {loading ? "Sending..." : "Send OTP"}
-                                    </button>
+                            <div className="space-y-5">
+                                <div>
+                                    <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-300 mb-2">Name</label>
+                                    <input
+                                        type="text"
+                                        placeholder="Enter your name"
+                                        className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition"
+                                        value={form.name}
+                                        onChange={(e: ChangeEvent<HTMLInputElement>) => setForm({ ...form, name: e.target.value })}
+                                    />
                                 </div>
-                            )}
 
-                            {step === 2 && (
-                                <div className="space-y-5">
-                                    <div>
-                                        <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-300 mb-2">OTP Code</label>
-                                        <input
-                                            type="text"
-                                            placeholder="Enter 6-digit OTP"
-                                            maxLength={6}
-                                            className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-white text-center text-2xl tracking-widest placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition"
-                                            value={otp}
-                                            onChange={(e: ChangeEvent<HTMLInputElement>) => setOtp(e.target.value.replace(/\D/g, ""))}
-                                        />
-                                    </div>
-
-                                    <button
-                                        onClick={verifyOTP}
-                                        disabled={loading || otp.length !== 6}
-                                        className="w-full py-3 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-semibold rounded-full hover:bg-zinc-700 dark:hover:bg-zinc-200 transition disabled:opacity-50 disabled:cursor-not-allowed"
-                                    >
-                                        {loading ? "Verifying..." : "Verify OTP"}
-                                    </button>
-
-                                    <button
-                                        onClick={() => setStep(1)}
-                                        className="w-full py-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white text-sm transition"
-                                    >
-                                        ← Back to form
-                                    </button>
+                                <div>
+                                    <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-300 mb-2">Email</label>
+                                    <input
+                                        type="email"
+                                        placeholder="your@email.com"
+                                        className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition"
+                                        value={form.email}
+                                        onChange={(e: ChangeEvent<HTMLInputElement>) => setForm({ ...form, email: e.target.value })}
+                                    />
                                 </div>
-                            )}
+
+                                <div>
+                                    <label className="block text-sm font-medium text-zinc-900 dark:text-zinc-300 mb-2">Message</label>
+                                    <textarea
+                                        placeholder="Tell us about your project..."
+                                        rows={4}
+                                        className="w-full px-4 py-3 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-lg text-zinc-900 dark:text-white placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition resize-none"
+                                        value={form.message}
+                                        onChange={(e: ChangeEvent<HTMLTextAreaElement>) => setForm({ ...form, message: e.target.value })}
+                                    />
+                                </div>
+
+                                <button
+                                    onClick={submitForm}
+                                    disabled={loading}
+                                    className="w-full py-3 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-semibold rounded-full hover:bg-zinc-700 dark:hover:bg-zinc-200 transition disabled:opacity-50 disabled:cursor-not-allowed"
+                                >
+                                    {loading ? "Sending..." : "Send Message"}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
